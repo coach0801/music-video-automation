@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mvsuite"
+version = "0.1.0"
+description = "AI Music Video Automation Suite — WAV in, finished MP4 out, with frame-level prompt control."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Music Video Suite Contributors" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "librosa>=0.10.2",
+    "soundfile>=0.12",
+    "openai-whisper>=20231117",
+    "numpy<2.0",
+    "Pillow>=10.3",
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.5",
+    "PyYAML>=6.0",
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "rich>=13.7",
+    "tqdm",
+    "huggingface-hub>=0.25",
+]
+
+[project.optional-dependencies]
+gen = [
+    "torch>=2.4",
+    "diffusers>=0.31",
+    "transformers>=4.46",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+    "sentencepiece",
+]
+gui = ["PySide6>=6.7"]
+dev = ["pytest>=8", "pytest-cov", "ruff", "mypy"]
+
+[project.scripts]
+mvsuite = "mvsuite.cli:app"
+mvsuite-gui = "mvsuite.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mvsuite._resources" = ["*.yaml"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

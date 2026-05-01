@@ -1,0 +1,74 @@
+# Default pipeline configuration. Override fields per-project via CLI/--config.
+
+project:
+  fps: 24
+  resolution: [1920, 1080]          # Output resolution (W, H)
+  container: mp4
+  video_codec: libx264
+  video_crf: 18
+  audio_codec: aac
+
+audio:
+  target_sample_rate: 22050
+  hop_length: 512
+  # Section-detection sensitivity. Higher = more sections.
+  section_novelty_threshold: 0.18
+
+scenes:
+  # A scene is a contiguous group of beats. We aim for ~65 scenes by default
+  # (the brief asks for 50–100); the segmenter may deviate ±15% to honour
+  # section boundaries.
+  target_scene_count: 65
+  min_scene_seconds: 2.0
+  max_scene_seconds: 8.0
+  frames_per_scene: 1               # Each "frame" is itself a short video clip
+  clip_seconds: 4.0                 # Length of each generated video clip
+
+transcription:
+  model_size: small                 # tiny | base | small | medium | large-v3
+  language: null                    # null = auto-detect
+  word_timestamps: true
+
+prompts:
+  style_suffix: "cinematic, dramatic lighting, ultra-detailed, 8k, film grain"
+  negative: "blurry, low quality, watermark, text, logo, deformed"
+  default_motion: "slow cinematic camera push-in"
+
+generators:
+  # Backend selection: 'flux' / 'stub' for image, 'hunyuan' / 'stub' for video.
+  # Use 'stub' on machines without a CUDA GPU to validate the pipeline end-to-end.
+  image_backend: flux
+  video_backend: hunyuan
+
+  flux:
+    model_id: black-forest-labs/FLUX.1-dev
+    dtype: bfloat16
+    steps: 28
+    guidance: 3.5
+    width: 1024
+    height: 1024
+    seed: null
+
+  hunyuan:
+    model_id: tencent/HunyuanVideo
+    dtype: bfloat16
+    source_fps: 16                  # Hunyuan emits at 16fps natively.
+    max_frames: 129                 # Caps `duration_seconds * source_fps`.
+    height: 720
+    width: 1280
+    steps: 30
+    guidance: 6.0
+    seed: null
+    # If using GGUF quantized weights, point this at a local file.
+    gguf_transformer_path: null
+    # Optional image-to-video pipeline. Leave model_id null to stay text-only;
+    # set it to e.g. "tencent/HunyuanVideo-I2V" to enable i2v whenever a frame
+    # already has a generated still. Requires diffusers >= 0.32.
+    image_to_video:
+      model_id: null
+      dtype: bfloat16
+      gguf_transformer_path: null
+
+render:
+  crossfade_seconds: 0.25
+  ken_burns_fallback: true

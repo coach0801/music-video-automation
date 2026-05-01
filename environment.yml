@@ -1,0 +1,37 @@
+name: mvsuite
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - ffmpeg>=6.0
+  - pytorch>=2.4
+  - pytorch-cuda=12.1
+  - torchvision
+  - torchaudio
+  - numpy<2.0
+  - scipy
+  - pip:
+      - librosa>=0.10.2
+      - soundfile>=0.12
+      - openai-whisper>=20231117
+      - transformers>=4.46
+      - diffusers>=0.31
+      - accelerate>=1.0
+      - safetensors>=0.4
+      - sentencepiece
+      - protobuf
+      - PySide6>=6.7
+      - typer>=0.12
+      - rich>=13.7
+      - pydantic>=2.7
+      - PyYAML>=6.0
+      - imageio>=2.34
+      - imageio-ffmpeg>=0.5
+      - Pillow>=10.3
+      - tqdm
+      - huggingface-hub>=0.25
+      - pytest>=8
+      - pytest-cov

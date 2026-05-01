@@ -1,0 +1,52 @@
+# Project artifacts
+projects/
+outputs/
+.cache/
+*.mp4
+*.wav
+!samples/*.wav
+*.png
+!docs/**/*.png
+*.jpg
+*.jpeg
+
+# Model weights
+models/
+*.safetensors
+*.gguf
+*.ckpt
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Conda / venv
+.venv/
+venv/
+env/
+*.conda
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Misc local
+chatting_history.txt
+description.txt
+.claude/
+*.tmp.*
